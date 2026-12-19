@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "mawqoot (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "mawqoot (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
