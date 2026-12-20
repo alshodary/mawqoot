@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- All texts of the app. Change what is between the <value> tags, and leave the names and things like {0} as they are. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- Right-click menu of the widget -->
+  <data name="MenuDismiss" xml:space="preserve"><value>Dismiss alert</value></data>
+  <data name="PlaceUse" xml:space="preserve"><value>Use {0}</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="MenuDebug" xml:space="preserve"><value>Debug</value></data>
+  <data name="MenuClose" xml:space="preserve"><value>Close</value></data>
+
+  <!-- Names of the times -->
+  <data name="FirstThirdEnds" xml:space="preserve"><value>First third ends</value></data>
+  <data name="Arabic_Fajr" xml:space="preserve"><value>الفجر</value></data>
+  <data name="Arabic_Sunrise" xml:space="preserve"><value>الشروق</value></data>
+  <data name="Arabic_Dhuhr" xml:space="preserve"><value>الظهر</value></data>
+  <data name="Arabic_Asr" xml:space="preserve"><value>العصر</value></data>
+  <data name="Arabic_Maghrib" xml:space="preserve"><value>المغرب</value></data>
+  <data name="Arabic_Isha" xml:space="preserve"><value>العشاء</value></data>
+  <data name="Arabic_Jumuah" xml:space="preserve"><value>الجمعة</value></data>
+  <data name="Arabic_FirstThird" xml:space="preserve"><value>الثلث الأول</value></data>
+  <data name="Arabic_Midnight" xml:space="preserve"><value>منتصف الليل</value></data>
+  <data name="Arabic_LastThird" xml:space="preserve"><value>الثلث الأخير</value></data>
+  <data name="Moment_Fajr" xml:space="preserve"><value>Fajr</value></data>
+  <data name="Moment_Sunrise" xml:space="preserve"><value>Sunrise</value></data>
+  <data name="Moment_Dhuhr" xml:space="preserve"><value>Dhuhr</value></data>
+  <data name="Moment_Asr" xml:space="preserve"><value>Asr</value></data>
+  <data name="Moment_Maghrib" xml:space="preserve"><value>Maghrib</value></data>
+  <data name="Moment_Isha" xml:space="preserve"><value>Isha</value></data>
+  <data name="Moment_FirstThird" xml:space="preserve"><value>First third</value></data>
+  <data name="Moment_Midnight" xml:space="preserve"><value>Midnight</value></data>
+  <data name="Moment_LastThird" xml:space="preserve"><value>Last third</value></data>
+  <data name="Jumuah" xml:space="preserve"><value>Jumu'ah</value></data>
+
+  <!-- Widget and panel -->
+  <data name="SetUp" xml:space="preserve"><value>Set up</value></data>
+  <data name="Next" xml:space="preserve"><value>Next</value></data>
+  <data name="TimeFor" xml:space="preserve"><value>Time for</value></data>
+  <data name="Now" xml:space="preserve"><value>Now</value></data>
+  <data name="EndsIn" xml:space="preserve"><value>Ends in</value></data>
+  <data name="TimeIn" xml:space="preserve"><value>In {0}</value></data>
+  <data name="TimeAt" xml:space="preserve"><value>At {0}</value></data>
+  <data name="TimeSince" xml:space="preserve"><value>Since {0}</value></data>
+  <data name="TimeAgo" xml:space="preserve"><value>{0} ago</value></data>
+  <data name="UnitDay" xml:space="preserve"><value>d</value></data>
+  <data name="UnitHour" xml:space="preserve"><value>h</value></data>
+  <data name="UnitMinute" xml:space="preserve"><value>min</value></data>
+  <data name="UnitSecond" xml:space="preserve"><value>s</value></data>
+  <data name="HijriDate" xml:space="preserve"><value>{0} {1} {2} AH</value></data>
+  <data name="HijriMonth_1" xml:space="preserve"><value>Muharram</value></data>
+  <data name="HijriMonth_2" xml:space="preserve"><value>Safar</value></data>
+  <data name="HijriMonth_3" xml:space="preserve"><value>Rabi al-Awwal</value></data>
+  <data name="HijriMonth_4" xml:space="preserve"><value>Rabi al-Thani</value></data>
+  <data name="HijriMonth_5" xml:space="preserve"><value>Jumada al-Ula</value></data>
+  <data name="HijriMonth_6" xml:space="preserve"><value>Jumada al-Akhirah</value></data>
+  <data name="HijriMonth_7" xml:space="preserve"><value>Rajab</value></data>
+  <data name="HijriMonth_8" xml:space="preserve"><value>Sha'ban</value></data>
+  <data name="HijriMonth_9" xml:space="preserve"><value>Ramadan</value></data>
+  <data name="HijriMonth_10" xml:space="preserve"><value>Shawwal</value></data>
+  <data name="HijriMonth_11" xml:space="preserve"><value>Dhul-Qa'dah</value></data>
+  <data name="HijriMonth_12" xml:space="preserve"><value>Dhul-Hijjah</value></data>
+  <data name="ChangePlace" xml:space="preserve"><value>{0}. Change location</value></data>
+  <data name="ChangeDate" xml:space="preserve"><value>{0}. Choose another date</value></data>
+  <data name="PreviousDay" xml:space="preserve"><value>Previous day</value></data>
+  <data name="NextDay" xml:space="preserve"><value>Next day</value></data>
+  <data name="BackToNow" xml:space="preserve"><value>Back to now</value></data>
+  <data name="OtherCity" xml:space="preserve"><value>Another city</value></data>
+
+  <!-- Kinds of alert, also on the bell in the panel -->
+  <data name="Mode_Hidden" xml:space="preserve"><value>Don't show</value></data>
+  <data name="Mode_Quiet" xml:space="preserve"><value>Countdown only</value></data>
+  <data name="Mode_AtTime" xml:space="preserve"><value>Alert at the time</value></data>
+  <data name="Mode_All" xml:space="preserve"><value>Reminders and alert</value></data>
+  <data name="AlertFor" xml:space="preserve"><value>Alerts for {0}</value></data>
+  <data name="MinutesFor" xml:space="preserve"><value>Minutes to add to {0}</value></data>
+
+  <!-- Notifications. {0} is the name of the time, {1} how long until then -->
+  <data name="Soon_Prayer" xml:space="preserve"><value>{0} in {1}</value></data>
+  <data name="SoonBody_Prayer" xml:space="preserve"><value>Time to get ready.</value></data>
+  <data name="Arrived_Prayer" xml:space="preserve"><value>It's time for {0}</value></data>
+  <data name="ArrivedBody_Prayer" xml:space="preserve"><value>The prayer time has started.</value></data>
+  <data name="Soon_Sunrise" xml:space="preserve"><value>Fajr ends in {1}</value></data>
+  <data name="SoonBody_Sunrise" xml:space="preserve"><value>The sun is about to rise.</value></data>
+  <data name="Arrived_Sunrise" xml:space="preserve"><value>Fajr has ended</value></data>
+  <data name="ArrivedBody_Sunrise" xml:space="preserve"><value>The sun is rising.</value></data>
+  <data name="Soon_FirstThird" xml:space="preserve"><value>First third of the night ends in {1}</value></data>
+  <data name="SoonBody_FirstThird" xml:space="preserve"><value>Two thirds of the night will be left.</value></data>
+  <data name="Arrived_FirstThird" xml:space="preserve"><value>The first third of the night has ended</value></data>
+  <data name="ArrivedBody_FirstThird" xml:space="preserve"><value>Two thirds of the night are left.</value></data>
+  <data name="Soon_Midnight" xml:space="preserve"><value>Isha ends in {1}</value></data>
+  <data name="SoonBody_Midnight" xml:space="preserve"><value>Islamic midnight is close.</value></data>
+  <data name="Arrived_Midnight" xml:space="preserve"><value>Isha has ended</value></data>
+  <data name="ArrivedBody_Midnight" xml:space="preserve"><value>It is Islamic midnight.</value></data>
+  <data name="Soon_LastThird" xml:space="preserve"><value>Last third of the night in {1}</value></data>
+  <data name="SoonBody_LastThird" xml:space="preserve"><value>Time to get ready.</value></data>
+  <data name="Arrived_LastThird" xml:space="preserve"><value>The last third of the night has started</value></data>
+  <data name="ArrivedBody_LastThird" xml:space="preserve"><value>It lasts until Fajr.</value></data>
+  <data name="OneMinute" xml:space="preserve"><value>1 minute</value></data>
+  <data name="Minutes" xml:space="preserve"><value>{0} minutes</value></data>
+  <data name="Snooze" xml:space="preserve"><value>Snooze</value></data>
+  <data name="Dismiss" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="PlaceUpdated" xml:space="preserve"><value>Now showing times for {0}</value></data>
+  <data name="PlaceUpdatedBody" xml:space="preserve"><value>Your location changed.</value></data>
+  <data name="PlaceAsk" xml:space="preserve"><value>Are you in {0}?</value></data>
+  <data name="PlaceAskBody" xml:space="preserve"><value>Mawqoot is showing times for {0}.</value></data>
+  <data name="PlaceKeep" xml:space="preserve"><value>Keep {0}</value></data>
+
+  <!-- Settings: the page and the first start -->
+  <data name="SettingsTitle" xml:space="preserve"><value>Settings</value></data>
+  <data name="SetupTitle" xml:space="preserve"><value>Welcome to Mawqoot</value></data>
+  <data name="SetupIntro.Text" xml:space="preserve"><value>Choose where you are, and the prayer times appear on your taskbar. You can change everything later: right-click the widget and choose Settings.</value></data>
+  <data name="DoneButton.Content" xml:space="preserve"><value>Done</value></data>
+
+  <!-- Settings: location -->
+  <data name="LocationHeading.Text" xml:space="preserve"><value>Location</value></data>
+  <data name="PlaceCard.Header" xml:space="preserve"><value>Your city</value></data>
+  <data name="DetectButton.Content" xml:space="preserve"><value>Use my location</value></data>
+  <data name="CityCard.Header" xml:space="preserve"><value>Search for a city</value></data>
+  <data name="CityBox.PlaceholderText" xml:space="preserve"><value>City name, in any language</value></data>
+  <data name="CoordinatesExpander.Header" xml:space="preserve"><value>Enter exact coordinates</value></data>
+  <data name="LatitudeCard.Header" xml:space="preserve"><value>Latitude</value></data>
+  <data name="LongitudeCard.Header" xml:space="preserve"><value>Longitude</value></data>
+  <data name="CoordinatesButton.Content" xml:space="preserve"><value>Use these coordinates</value></data>
+  <data name="WatchCard.Header" xml:space="preserve"><value>Check for location changes</value></data>
+  <data name="WatchCard.Description" xml:space="preserve"><value>Looks every 15 minutes. If you chose a city yourself, Mawqoot asks before changing it. Windows may ask you to allow location access.</value></data>
+  <data name="WeatherCard.Header" xml:space="preserve"><value>Show the real weather in the sky</value></data>
+  <data name="WeatherCard.Description" xml:space="preserve"><value>Times are calculated on this PC. For the weather, Mawqoot asks Open-Meteo about the nearest city on its list, never about your own location. The same goes for other cities you look up. If you turn this off, no city is sent. Once a day, Mawqoot also looks for new time zone rules, without sending anything about you.</value></data>
+  <data name="NoPlace" xml:space="preserve"><value>No location yet</value></data>
+  <data name="PlaceStatus" xml:space="preserve"><value>{0} ({1:0.00}, {2:0.00})</value></data>
+  <data name="Detecting" xml:space="preserve"><value>Finding your location...</value></data>
+  <data name="DetectDenied" xml:space="preserve"><value>Windows did not allow this. Turn on location in Settings &gt; Privacy &amp; security &gt; Location, or search for your city.</value></data>
+  <data name="DetectFailed" xml:space="preserve"><value>Could not find your location. Search for your city instead.</value></data>
+  <data name="RoughPlace" xml:space="preserve"><value>This is a guess from your internet connection. If it is wrong, search for your city.</value></data>
+  <data name="NoCity" xml:space="preserve"><value>No city found. Try another spelling, or enter exact coordinates.</value></data>
+
+  <!-- Settings: prayer times -->
+  <data name="TimesHeading.Text" xml:space="preserve"><value>Prayer times</value></data>
+  <data name="MethodCard.Header" xml:space="preserve"><value>Calculation method</value></data>
+  <data name="AutomaticMethod" xml:space="preserve"><value>Automatic: {0}</value></data>
+  <data name="Method_MuslimWorldLeague" xml:space="preserve"><value>Muslim World League</value></data>
+  <data name="Method_NorthAmerica" xml:space="preserve"><value>Islamic Society of North America</value></data>
+  <data name="Method_Egypt" xml:space="preserve"><value>Egyptian General Authority of Survey</value></data>
+  <data name="Method_Makkah" xml:space="preserve"><value>Umm al-Qura, Makkah</value></data>
+  <data name="Method_Karachi" xml:space="preserve"><value>University of Islamic Sciences, Karachi</value></data>
+  <data name="Method_Tehran" xml:space="preserve"><value>University of Tehran</value></data>
+  <data name="Method_Jafari" xml:space="preserve"><value>Shia Ithna-Ashari, Qom</value></data>
+  <data name="Method_Gulf" xml:space="preserve"><value>Gulf region</value></data>
+  <data name="Method_Kuwait" xml:space="preserve"><value>Kuwait</value></data>
+  <data name="Method_Qatar" xml:space="preserve"><value>Qatar</value></data>
+  <data name="Method_Singapore" xml:space="preserve"><value>Singapore (MUIS)</value></data>
+  <data name="Method_France" xml:space="preserve"><value>France (UOIF)</value></data>
+  <data name="Method_Turkey" xml:space="preserve"><value>Turkey (Diyanet)</value></data>
+  <data name="Method_Russia" xml:space="preserve"><value>Russia</value></data>
+  <data name="Method_Moonsighting" xml:space="preserve"><value>Moonsighting Committee</value></data>
+  <data name="Method_Dubai" xml:space="preserve"><value>Dubai</value></data>
+  <data name="Method_Malaysia" xml:space="preserve"><value>Malaysia (JAKIM)</value></data>
+  <data name="Method_Tunisia" xml:space="preserve"><value>Tunisia</value></data>
+  <data name="Method_Algeria" xml:space="preserve"><value>Algeria</value></data>
+  <data name="Method_Indonesia" xml:space="preserve"><value>Indonesia (Kemenag)</value></data>
+  <data name="Method_Morocco" xml:space="preserve"><value>Morocco</value></data>
+  <data name="Method_Portugal" xml:space="preserve"><value>Portugal (Lisbon)</value></data>
+  <data name="Method_Jordan" xml:space="preserve"><value>Jordan</value></data>
+  <data name="AsrCard.Header" xml:space="preserve"><value>Asr</value></data>
+  <data name="AsrStandard" xml:space="preserve"><value>Standard (Shafi'i, Maliki, Hanbali)</value></data>
+  <data name="AsrHanafi" xml:space="preserve"><value>Hanafi (later)</value></data>
+  <data name="NightCard.Header" xml:space="preserve"><value>End of the night</value></data>
+  <data name="NightCard.Description" xml:space="preserve"><value>Midnight and the thirds of the night are measured from Maghrib to this time.</value></data>
+  <data name="NightFajr" xml:space="preserve"><value>Fajr</value></data>
+  <data name="NightSunrise" xml:space="preserve"><value>Sunrise</value></data>
+  <data name="FarNorthCard.Header" xml:space="preserve"><value>Short summer nights</value></data>
+  <data name="FarNorthCard.Description" xml:space="preserve"><value>How to find Fajr and Isha far north or south, where it never gets fully dark.</value></data>
+  <data name="FarNorth_AngleBased" xml:space="preserve"><value>Angle-based (recommended)</value></data>
+  <data name="FarNorth_OneSeventh" xml:space="preserve"><value>One seventh of the night</value></data>
+  <data name="FarNorth_MiddleOfNight" xml:space="preserve"><value>Middle of the night</value></data>
+  <data name="HijriCard.Header" xml:space="preserve"><value>Hijri date</value></data>
+  <data name="HijriCard.Description" xml:space="preserve"><value>The month starts when the moon is seen, so countries can be a day or two apart.</value></data>
+  <data name="Hijri_0" xml:space="preserve"><value>2 days earlier</value></data>
+  <data name="Hijri_1" xml:space="preserve"><value>1 day earlier</value></data>
+  <data name="Hijri_2" xml:space="preserve"><value>As calculated (Umm al-Qura calendar)</value></data>
+  <data name="Hijri_3" xml:space="preserve"><value>1 day later</value></data>
+  <data name="Hijri_4" xml:space="preserve"><value>2 days later</value></data>
+
+  <!-- Settings: alerts -->
+  <data name="AlertsHeading.Text" xml:space="preserve"><value>Alerts</value></data>
+  <data name="LeadCard.Header" xml:space="preserve"><value>First reminder</value></data>
+  <data name="Lead" xml:space="preserve"><value>{0} before, then each minute from 10</value></data>
+  <data name="LeadShort" xml:space="preserve"><value>{0} before, then each minute</value></data>
+  <data name="DndCard.Header" xml:space="preserve"><value>Alert me during Do Not Disturb</value></data>
+  <data name="DndCard.Description" xml:space="preserve"><value>When this is off, only the widget changes during Do Not Disturb.</value></data>
+  <data name="PrayersHeading.Text" xml:space="preserve"><value>Alert and adjustment for each time</value></data>
+  <data name="PrayersNote.Text" xml:space="preserve"><value>For each time, choose how to be alerted, and add or remove minutes to match your mosque.</value></data>
+
+  <!-- Settings: general -->
+  <data name="GeneralHeading.Text" xml:space="preserve"><value>General</value></data>
+  <data name="PositionCard.Header" xml:space="preserve"><value>Position on the taskbar</value></data>
+  <data name="PositionCard.Description" xml:space="preserve"><value>Far left and next to Start need centered taskbar icons. With left-aligned icons, the widget always sits on the right. Windows keeps its weather button at the far left edge, so the widget sits beside it. To use the edge itself, turn off Widgets in the Windows taskbar settings.</value></data>
+  <data name="Position_Automatic" xml:space="preserve"><value>Automatic, where there is most room</value></data>
+  <data name="Position_FarLeft" xml:space="preserve"><value>Far left</value></data>
+  <data name="Position_BesideStart" xml:space="preserve"><value>Next to the Start button</value></data>
+  <data name="Position_BesideClock" xml:space="preserve"><value>Right, next to the clock area</value></data>
+  <data name="StartupCard.Header" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="StartupBlocked" xml:space="preserve"><value>This is turned off in Windows. To turn it on, open Settings &gt; Apps &gt; Startup.</value></data>
+  <data name="DeveloperCard.Header" xml:space="preserve"><value>Developer mode</value></data>
+  <data name="DeveloperCard.Description" xml:space="preserve"><value>Adds Debug to the right-click menu, to try out other times, places and weather.</value></data>
+
+  <!-- Settings: about -->
+  <data name="AboutHeading.Text" xml:space="preserve"><value>About</value></data>
+  <data name="Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="PrivacyLink.Content" xml:space="preserve"><value>Privacy</value></data>
+  <data name="TermsLink.Content" xml:space="preserve"><value>Terms</value></data>
+  <data name="HelpLink.Content" xml:space="preserve"><value>Help and feedback</value></data>
+  <data name="Credit.Text" xml:space="preserve"><value>City data from GeoNames (geonames.org) and weather data from Open-Meteo (open-meteo.com), both CC BY 4.0. Fonts: Jost and Reem Kufi, SIL Open Font License.</value></data>
+</root>

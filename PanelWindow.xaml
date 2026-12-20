@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="mawqoot.PanelWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Mawqoot">
+    <Grid RequestedTheme="Dark">
+        <Grid.Resources>
+            <LinearGradientBrush x:Key="CloudFill" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Offset="0" Color="#48FFFFFF" />
+                <GradientStop Offset="1" Color="#00FFFFFF" />
+            </LinearGradientBrush>
+        </Grid.Resources>
+        <!--  The same sky as in the widget, but see-through. Darkened first, so the text stays readable on a white window.  -->
+        <Grid x:Name="SkyView" Background="#94000000" IsHitTestVisible="False">
+            <Border Opacity="0.88">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop x:Name="SkyStart" Offset="0" />
+                        <GradientStop x:Name="SkyMiddle" Offset="0.8" />
+                        <GradientStop x:Name="SkyEnd" Offset="1.8" />
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+            <Canvas x:Name="Stars">
+                <Ellipse
+                    Canvas.Left="-130"
+                    Canvas.Top="190"
+                    Width="700"
+                    Height="260"
+                    RenderTransformOrigin="0.5,0.5">
+                    <Ellipse.RenderTransform>
+                        <RotateTransform Angle="-35" />
+                    </Ellipse.RenderTransform>
+                    <Ellipse.Fill>
+                        <RadialGradientBrush>
+                            <GradientStop Offset="0" Color="#30A0B0F0" />
+                            <GradientStop Offset="1" Color="#00A0B0F0" />
+                        </RadialGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Path x:Name="SmallStars" Fill="#A0FFFFFF" />
+                <Path x:Name="Rays" Stroke="#60FFFFFF" StrokeThickness="0.6" />
+                <Path x:Name="BigStars" Fill="#FFFFF8E8" />
+            </Canvas>
+            <Canvas x:Name="Clouds">
+                <Path
+                    Canvas.Left="190"
+                    Canvas.Top="6"
+                    Data="M0,11 C0,7 4,6 7,7 C8,2 15,0 18,5 C21,2 27,4 27,8 C31,7 34,9 34,11 Z"
+                    Fill="{StaticResource CloudFill}"
+                    Opacity="1">
+                    <Path.RenderTransform>
+                        <ScaleTransform ScaleX="5" ScaleY="5" />
+                    </Path.RenderTransform>
+                </Path>
+                <Path
+                    Canvas.Left="-60"
+                    Canvas.Top="120"
+                    Data="M0,11 C0,7 4,6 7,7 C8,2 15,0 18,5 C21,2 27,4 27,8 C31,7 34,9 34,11 Z"
+                    Fill="{StaticResource CloudFill}"
+                    Opacity="0.8">
+                    <Path.RenderTransform>
+                        <ScaleTransform ScaleX="5.5" ScaleY="5.5" />
+                    </Path.RenderTransform>
+                </Path>
+                <Path
+                    Canvas.Left="250"
+                    Canvas.Top="270"
+                    Data="M0,11 C0,7 4,6 7,7 C8,2 15,0 18,5 C21,2 27,4 27,8 C31,7 34,9 34,11 Z"
+                    Fill="{StaticResource CloudFill}"
+                    Opacity="0.7">
+                    <Path.RenderTransform>
+                        <ScaleTransform ScaleX="6" ScaleY="6" />
+                    </Path.RenderTransform>
+                </Path>
+                <Path
+                    Canvas.Left="10"
+                    Canvas.Top="430"
+                    Data="M0,11 C0,7 4,6 7,7 C8,2 15,0 18,5 C21,2 27,4 27,8 C31,7 34,9 34,11 Z"
+                    Fill="{StaticResource CloudFill}"
+                    Opacity="0.6">
+                    <Path.RenderTransform>
+                        <ScaleTransform ScaleX="5" ScaleY="5" />
+                    </Path.RenderTransform>
+                </Path>
+            </Canvas>
+            <Canvas x:Name="CloudBank">
+                <Path Data="M-10,-5 L350,-5 L350,6 C350,16 328,16 328,5 C328,19 297,19 297,5 C297,10 279,10 279,5 C279,16 248,16 248,5 C248,16 226,16 226,6 C226,10 204,10 204,6 C204,10 182,10 182,7 C182,16 155,16 155,5 C155,16 133,16 133,6 C133,10 106,10 106,7 C106,19 79,19 79,7 C79,13 57,13 57,5 C57,16 26,16 26,5 C26,10 -1,10 -1,6 C-1,13 -28,13 -28,6 Z" Fill="#1CFFFFFF">
+                    <Path.RenderTransform>
+                        <ScaleTransform ScaleX="2.4" ScaleY="4" />
+                    </Path.RenderTransform>
+                </Path>
+                <Path
+                    Canvas.Left="-160"
+                    Canvas.Top="-14"
+                    Data="M-10,-5 L350,-5 L350,6 C350,16 328,16 328,5 C328,19 297,19 297,5 C297,10 279,10 279,5 C279,16 248,16 248,5 C248,16 226,16 226,6 C226,10 204,10 204,6 C204,10 182,10 182,7 C182,16 155,16 155,5 C155,16 133,16 133,6 C133,10 106,10 106,7 C106,19 79,19 79,7 C79,13 57,13 57,5 C57,16 26,16 26,5 C26,10 -1,10 -1,6 C-1,13 -28,13 -28,6 Z"
+                    Fill="#18FFFFFF">
+                    <Path.RenderTransform>
+                        <ScaleTransform ScaleX="2" ScaleY="3.4" />
+                    </Path.RenderTransform>
+                </Path>
+            </Canvas>
+            <Canvas x:Name="Lightning">
+                <Ellipse
+                    Canvas.Left="90"
+                    Canvas.Top="-60"
+                    Width="300"
+                    Height="240">
+                    <Ellipse.Fill>
+                        <RadialGradientBrush>
+                            <GradientStop Offset="0" Color="#60D9DCFF" />
+                            <GradientStop Offset="1" Color="#00B9C0FF" />
+                        </RadialGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Path
+                    Data="M244,52 L228,78 L242,86 L222,114 L233,120 L218,152 M242,86 L260,101 L256,112 L272,130"
+                    Stroke="#40AEB8FF"
+                    StrokeLineJoin="Round"
+                    StrokeThickness="7" />
+                <Path
+                    Data="M244,52 L228,78 L242,86 L222,114 L233,120 L218,152 M242,86 L260,101 L256,112 L272,130"
+                    Stroke="#F0F6F4FF"
+                    StrokeLineJoin="Round"
+                    StrokeThickness="1.6" />
+            </Canvas>
+            <Rectangle x:Name="Fog">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Offset="0" Color="#10DCE4EC" />
+                        <GradientStop Offset="0.5" Color="#20DCE4EC" />
+                        <GradientStop Offset="0.7" Color="#18DCE4EC" />
+                        <GradientStop Offset="1" Color="#20DCE4EC" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Canvas>
+                <Path x:Name="Rain" Stroke="#48CFE6FF" StrokeThickness="1" />
+                <Path x:Name="Snow" Fill="#90FFFFFF" />
+            </Canvas>
+        </Grid>
+        <!--  The key is hidden, because Windows would show a tooltip with it at random places.  -->
+        <Grid
+            x:Name="Body"
+            Width="420"
+            Background="Transparent"
+            KeyboardAcceleratorPlacementMode="Hidden"
+            PointerWheelChanged="OnWheel">
+            <Grid.KeyboardAccelerators>
+                <KeyboardAccelerator Key="Escape" Invoked="OnEscape" />
+            </Grid.KeyboardAccelerators>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid Margin="20,10,20,8" ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button
+                    x:Name="PlaceButton"
+                    Padding="12,6"
+                    HorizontalContentAlignment="Left"
+                    BorderThickness="0"
+                    Click="OnPlaceClick"
+                    CornerRadius="4">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock
+                                x:Name="CityText"
+                                MaxWidth="180"
+                                FontSize="17"
+                                FontWeight="Medium"
+                                TextTrimming="CharacterEllipsis" />
+                            <!--  A pencil, to show that this can be changed.  -->
+                            <FontIcon
+                                x:Name="EditIcon"
+                                FontSize="11"
+                                Glyph="&#xE70F;" />
+                        </StackPanel>
+                        <TextBlock
+                            x:Name="CountryText"
+                            MaxWidth="200"
+                            HorizontalAlignment="Left"
+                            FontSize="13"
+                            TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Button>
+                <Button
+                    x:Name="DateButton"
+                    Grid.Column="1"
+                    Padding="12,6"
+                    BorderThickness="0"
+                    Click="OnDateClick"
+                    CornerRadius="4">
+                    <StackPanel>
+                        <TextBlock x:Name="DateText" HorizontalAlignment="Right" FontSize="14" />
+                        <TextBlock
+                            x:Name="HijriText"
+                            Margin="0,2,0,0"
+                            HorizontalAlignment="Right"
+                            FontSize="13" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+            <ScrollViewer x:Name="Root" Grid.Row="1">
+                <Grid Background="Transparent" PointerWheelChanged="OnWheel">
+                    <!--  A faint pane of glass. The open time goes past it, to the edges of the panel.  -->
+                    <Border
+                        x:Name="Glass"
+                        Margin="16,0"
+                        Background="#0CFFFFFF"
+                        BorderBrush="#2CF0E0C0"
+                        BorderThickness="1"
+                        CornerRadius="8" />
+                    <StackPanel x:Name="Rows" />
+                </Grid>
+            </ScrollViewer>
+            <!--  These take the place of the times while the user picks another day or city.  -->
+            <Grid
+                x:Name="DayPage"
+                Grid.Row="1"
+                Margin="16,0"
+                Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <!--  Makes the days round instead of tall.  -->
+                    <RowDefinition MaxHeight="430" />
+                </Grid.RowDefinitions>
+                <CalendarView
+                    x:Name="Days"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Background="#0CFFFFFF"
+                    BorderBrush="#2CF0E0C0"
+                    CalendarItemCornerRadius="28"
+                    CornerRadius="8"
+                    DayItemFontFamily="ms-appx:///Assets/Fonts/Jost.ttf#Jost"
+                    FontFamily="ms-appx:///Assets/Fonts/Jost.ttf#Jost"
+                    MonthYearItemFontFamily="ms-appx:///Assets/Fonts/Jost.ttf#Jost"
+                    SelectedDatesChanged="OnDayPicked">
+                    <CalendarView.Resources>
+                        <SolidColorBrush x:Key="CalendarViewTodayBackground" Color="#FFD98F" />
+                        <SolidColorBrush x:Key="CalendarViewTodayHoverBackground" Color="#FFD98F" />
+                        <SolidColorBrush x:Key="CalendarViewTodayPressedBackground" Color="#FFD98F" />
+                        <SolidColorBrush x:Key="CalendarViewSelectedBorderBrush" Color="#FFD98F" />
+                        <SolidColorBrush x:Key="CalendarViewSelectedHoverBorderBrush" Color="#FFD98F" />
+                        <SolidColorBrush x:Key="CalendarViewSelectedPressedBorderBrush" Color="#FFD98F" />
+                        <SolidColorBrush x:Key="CalendarViewSelectedForeground" Color="#FFD98F" />
+                        <SolidColorBrush x:Key="CalendarViewSelectedHoverForeground" Color="#FFD98F" />
+                        <SolidColorBrush x:Key="CalendarViewSelectedPressedForeground" Color="#FFD98F" />
+                        <SolidColorBrush x:Key="CalendarViewTodayForeground" Color="#1A1438" />
+                        <SolidColorBrush x:Key="CalendarViewTodaySelectedInnerBorderBrush" Color="#1A1438" />
+                    </CalendarView.Resources>
+                </CalendarView>
+            </Grid>
+            <Grid
+                x:Name="CityPage"
+                Grid.Row="1"
+                Margin="16,0"
+                RowSpacing="8"
+                Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+                <TextBox x:Name="CityBox" KeyDown="OnCityKeyDown" TextChanged="OnCityTextChanged" />
+                <ListView
+                    x:Name="CityList"
+                    Grid.Row="1"
+                    IsItemClickEnabled="True"
+                    ItemClick="OnCityClick"
+                    SelectionMode="None" />
+                <TextBlock
+                    x:Name="NoCityText"
+                    Grid.Row="1"
+                    Margin="12,8"
+                    AutomationProperties.LiveSetting="Polite"
+                    TextWrapping="Wrap"
+                    Visibility="Collapsed" />
+            </Grid>
+            <Grid Grid.Row="2" Margin="20,8">
+                <StackPanel Orientation="Horizontal" Spacing="2">
+                    <Button
+                        x:Name="PreviousButton"
+                        Width="36"
+                        Height="32"
+                        Padding="0"
+                        BorderThickness="0"
+                        Click="OnPreviousDay"
+                        CornerRadius="4">
+                        <FontIcon FontSize="12" Glyph="&#xE76B;" MirroredWhenRightToLeft="True" />
+                    </Button>
+                    <Button
+                        x:Name="NextButton"
+                        Width="36"
+                        Height="32"
+                        Padding="0"
+                        BorderThickness="0"
+                        Click="OnNextDay"
+                        CornerRadius="4">
+                        <FontIcon FontSize="12" Glyph="&#xE76C;" MirroredWhenRightToLeft="True" />
+                    </Button>
+                    <Button
+                        x:Name="BackButton"
+                        Height="32"
+                        Margin="6,0,0,0"
+                        Padding="12,0"
+                        BorderThickness="0"
+                        Click="OnBack"
+                        CornerRadius="4" />
+                </StackPanel>
+                <Button
+                    x:Name="OtherCityButton"
+                    Height="32"
+                    Padding="12,0"
+                    HorizontalAlignment="Right"
+                    BorderThickness="0"
+                    Click="OnOtherCity"
+                    CornerRadius="4">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon FontSize="12" Glyph="&#xE721;" />
+                        <TextBlock x:Name="OtherCityText" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
