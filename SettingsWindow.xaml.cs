@@ -29,7 +29,9 @@ public sealed partial class SettingsWindow : Window
         Title = TitleText.Text = Text.Get(isSetup ? "SetupTitle" : "SettingsTitle");
         SetupIntro.Visibility = DoneButton.Visibility = isSetup ? Visibility.Visible : Visibility.Collapsed;
         More.Visibility = isSetup ? Visibility.Collapsed : Visibility.Visible;
-        AppWindow.SetIcon(Path.Combine(AppContext.BaseDirectory, "Assets", Application.Current.RequestedTheme == ApplicationTheme.Dark ? "WindowIcon-dark.ico" : "WindowIcon-light.ico"));
+        var icon = Path.Combine(AppContext.BaseDirectory, "Assets", Application.Current.RequestedTheme == ApplicationTheme.Dark ? "WindowIcon-dark.ico" : "WindowIcon-light.ico");
+        AppWindow.SetIcon(icon);
+        Bar.IconSource = new ImageIconSource { ImageSource = new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(new Uri(icon)) }; // The drawn title bar shows no icon by itself.
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(Bar);
         this.SetWindowSize(780, 860);

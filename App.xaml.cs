@@ -33,6 +33,12 @@ public partial class App : Application
     private MainWindow? _window;
     private TaskbarContentHost? _host;
     private TaskViewWatch? _taskView;
+    // On a centered taskbar, the widget moves to the other side while its own side has no room at all.
+    private bool _isOnOtherSide;
+    private double? _roomWhenLeft;
+    private double _roomDifference;
+    private TrayCountdown? _tray;
+    private bool _hasToldAboutTray;
     private PanelWindow? _panel;
     private long _panelClosedAt = -1000;
     private SettingsWindow? _settingsWindow;
@@ -45,6 +51,7 @@ public partial class App : Application
         PlaceWatch.SelfCheck();
         Weather.SelfCheck();
         WeatherWatch.SelfCheck();
+        TrayCountdown.SelfCheck();
         _schedule = new(_settings);
         _weather = new(_settings);
         _weather.Failed += (_, exception) => LogError("Could not get the weather", exception);
@@ -128,6 +135,7 @@ public partial class App : Application
             _settingsWindow.Changed += (_, _) =>
             {
                 if (_settings.DetectPlace) _isLocationBlocked = false;
+                _isOnOtherSide = false; // The user may have chosen another position.
                 PlaceWidget();
                 if (!_settings.DeveloperMode) EndDebug();
                 SaveSettings();
@@ -221,6 +229,7 @@ public partial class App : Application
         _weather.Tick();
         ClockRules.Tick();
         _window?.Update(now);
+        UpdateTray(now);
         _panel?.Update(now);
         _debugWindow?.Update(now);
     }
@@ -311,6 +320,7 @@ public partial class App : Application
             // Not when a recreated window has already taken over. Waits, because the app exits right after this.
             if (window != _window) return;
             Task.Run(Notifier.ClearAllAsync).Wait(TimeSpan.FromSeconds(2));
+            _tray?.Dispose();
             _panel?.Close();
             _settingsWindow?.Close();
             _debugWindow?.Close();
@@ -365,11 +375,105 @@ public partial class App : Application
     private void PlaceWidget()
     {
         var position = _settings.Position == WidgetPosition.BesideStart && TaskViewWatch.IsOpen ? WidgetPosition.FarLeft : _settings.Position;
+        if (_settings.Position == WidgetPosition.Automatic) _isOnOtherSide = false; // The library already takes the side with more room.
+        if (_isOnOtherSide) position = position == WidgetPosition.BesideClock ? WidgetPosition.FarLeft : WidgetPosition.BesideClock;
         var placement = (TaskbarContentPlacement)position;
         if (_hostOptions.Placement == placement) return;
         _hostOptions.Placement = placement;
         _host?.RefreshLayout();
+        _window?.SettleSoon(); // The room on the new side may happen to be the same.
     }
+
+    // The widget measured its room and picked a layout for it.
+    private void OnWidgetSettled(MainWindow window, double room)
+    {
+        if (window != _window || _host is not { } host) return;
+        if (_hostOptions.PreferredWidth != window.WantedWidth)
+        {
+            _hostOptions.PreferredWidth = window.WantedWidth;
+            host.RefreshLayout();
+        }
+
+        if (TaskViewWatch.IsOpen) return; // The buttons jump around until a desktop is chosen.
+
+        // Only a centered taskbar has another side, and a side taskbar has its own layout.
+        var canMove = !host.IsTaskbarVertical && _settings.Position != WidgetPosition.Automatic && host.GetTaskbarAlignment() == TaskbarAlignment.Center;
+        if (canMove && !_isOnOtherSide && window.CurrentFit == MainWindow.Fit.None)
+        {
+            _isOnOtherSide = true;
+            _roomWhenLeft = room;
+            PlaceWidget();
+            return;
+        }
+
+        if (canMove && _isOnOtherSide)
+        {
+            if (_roomWhenLeft is { } left)
+            {
+                // Opening or closing apps changes both sides alike, so their difference shows when the own side has room again.
+                // shortcut: the weather button changing its width also changes the difference. The widget then comes back too early once and measures again.
+                _roomDifference = left - room;
+                _roomWhenLeft = null;
+            }
+            else if (room + _roomDifference >= MainWindow.SmallestWidth + 6)
+            {
+                _isOnOtherSide = false;
+                PlaceWidget();
+                return;
+            }
+        }
+
+        // No room on either side: the countdown waits next to the clock.
+        ShowTray(window.CurrentFit == MainWindow.Fit.None);
+    }
+
+    private void ShowTray(bool show)
+    {
+        if (show == (_tray?.IsVisible ?? false)) return;
+        if (show && _tray is null)
+        {
+            try
+            {
+                _tray = new(
+                    selected: () => TogglePanel(AtCursor()),
+                    menu: () => _window?.ShowMenu());
+            }
+            catch (Exception exception)
+            {
+                LogError("Could not add the tray icon", exception);
+                return;
+            }
+        }
+
+        _tray!.Show(show);
+        UpdateTray(Clock.Now);
+        if (show && !_hasToldAboutTray)
+        {
+            _hasToldAboutTray = true;
+            NotifyPlace(Notifier.ShowMovedToTray);
+        }
+
+        // The panel opens around the icon, which is under the mouse.
+        static Windows.Graphics.RectInt32 AtCursor() => GetCursorPos(out var cursor) ? new(cursor.X, cursor.Y, 1, 1) : default;
+    }
+
+    // Two characters at most fit in a tray icon: hours, then minutes, then "Now". The tooltip has the whole countdown.
+    private void UpdateTray(DateTimeOffset now)
+    {
+        if (_tray is not { IsVisible: true } tray || _schedule is not { Current: { } current, Alert: { } alert }) return;
+        var name = Text.NameOf(current);
+        var remaining = current.At - now;
+        // Rounded down, like the widget: 1m 30s left shows 1, and the last minute shows <1.
+        var minutes = (int)Math.Max(0, remaining.TotalMinutes);
+        var text = alert.HasArrived ? Text.Get("Now") : minutes >= 60 ? Text.Format("HoursShort", minutes / 60) : minutes >= 1 ? minutes.ToString() : "<1";
+        var tooltip = alert.HasArrived ? $"{Text.Get("TimeFor")} {name}" : Text.Format("TrayTip", name, Text.Countdown(TimeSpan.FromSeconds(Math.Ceiling(Math.Max(0, remaining.TotalSeconds)))));
+        // The colors of the widget: night, the gold reminder and the green arrival.
+        var (background, ink) = !alert.IsActive ? (0x14182Fu, 0xFFFAEBu) : alert.HasArrived ? (0x07694Fu, 0xFFFAEBu) : (0xFFD24Au, 0x2B1700u);
+        tray.Update(text, tooltip, background, ink);
+    }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool GetCursorPos(out Windows.Graphics.PointInt32 point);
 
     private async Task ShowWidgetAsync()
     {
@@ -379,6 +483,8 @@ public partial class App : Application
         {
             host = new TaskbarContentHost(window, (FrameworkElement)window.Content, _hostOptions);
             window.Closed += (_, _) => Detach(host);
+            window.Settled += (_, room) => OnWidgetSettled(window, room);
+            host.TaskbarEdgeChanged += (_, _) => window.IsVertical = host.IsTaskbarVertical;
             host.TaskbarWindowRecreationRequired += async (_, _) =>
             {
                 Detach(host);
@@ -389,6 +495,8 @@ public partial class App : Application
 
             await host.AttachWhenLayoutReadyAsync().WaitAsync(AttachTimeout);
             _host = host;
+            window.IsVertical = host.IsTaskbarVertical;
+            window.SettleSoon();
             window.Activate();
         }
         catch (Exception exception)

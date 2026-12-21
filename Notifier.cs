@@ -63,11 +63,14 @@ internal static class Notifier
             .AddButton(new AppNotificationButton(Text.Format("PlaceUse", found.Name)).AddArgument("action", UsePlace))
             .AddButton(new AppNotificationButton(Text.Format("PlaceKeep", current.Name)).AddArgument("action", KeepPlace)));
 
+    public static void ShowMovedToTray() =>
+        ShowPlace(new AppNotificationBuilder().AddText(Text.Get("TrayMoved")).AddText(Text.Get("TrayMovedBody")), "tray");
+
     // Silent, and it waits in the notification center. Windows holds it back during Do Not Disturb.
-    private static void ShowPlace(AppNotificationBuilder builder)
+    private static void ShowPlace(AppNotificationBuilder builder, string tag = PlaceTag)
     {
         var manager = AppNotificationManager.Default;
-        if (manager.Setting == AppNotificationSetting.Enabled) manager.Show(builder.SetTag(PlaceTag).MuteAudio().BuildNotification());
+        if (manager.Setting == AppNotificationSetting.Enabled) manager.Show(builder.SetTag(tag).MuteAudio().BuildNotification());
     }
 
     /// <summary>Removes the prayer notification, but not a question about the location.</summary>

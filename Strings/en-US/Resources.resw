@@ -11,7 +11,7 @@
   <data name="PlaceUse" xml:space="preserve"><value>Use {0}</value></data>
   <data name="MenuSettings" xml:space="preserve"><value>Settings</value></data>
   <data name="MenuDebug" xml:space="preserve"><value>Debug</value></data>
-  <data name="MenuClose" xml:space="preserve"><value>Close</value></data>
+  <data name="MenuClose" xml:space="preserve"><value>Quit</value></data>
 
   <!-- Names of the times -->
   <data name="FirstThirdEnds" xml:space="preserve"><value>First third ends</value></data>
@@ -108,6 +108,13 @@
   <data name="PlaceAsk" xml:space="preserve"><value>Are you in {0}?</value></data>
   <data name="PlaceAskBody" xml:space="preserve"><value>Mawqoot is showing times for {0}.</value></data>
   <data name="PlaceKeep" xml:space="preserve"><value>Keep {0}</value></data>
+  <data name="HoursShort" xml:space="preserve"><value>{0}h</value></data>
+  <data name="MinutesShort" xml:space="preserve"><value>{0}m</value></data>
+  <data name="HoursMinutesShort" xml:space="preserve"><value>{0}h {1}m</value></data>
+  <data name="UnderAMinute" xml:space="preserve"><value>&lt;1m</value></data>
+  <data name="TrayTip" xml:space="preserve"><value>{0} in {1}</value></data>
+  <data name="TrayMoved" xml:space="preserve"><value>Mawqoot moved next to the clock</value></data>
+  <data name="TrayMovedBody" xml:space="preserve"><value>The taskbar is full, so the countdown is in the system tray for now. If you can't see it, select ^ next to the clock. The widget comes back when there's room.</value></data>
 
   <!-- Settings: the page and the first start -->
   <data name="SettingsTitle" xml:space="preserve"><value>Settings</value></data>

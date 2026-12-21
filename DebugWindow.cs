@@ -12,7 +12,7 @@ internal sealed partial class DebugWindow : Window
 
     private readonly Schedule _schedule;
     private readonly Action _changed;
-    private readonly TextBlock _time = new() { FontSize = 28, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold };
+    private readonly TextBlock _time = new() { FontSize = 20, FontWeight = Microsoft.UI.Text.FontWeights.SemiBold };
     private readonly CalendarDatePicker _date = new() { Header = "Date", HorizontalAlignment = HorizontalAlignment.Stretch };
     private readonly Slider _slider = new() { Header = "Time of day", Maximum = 24 * 60 - 1, IsThumbToolTipEnabled = false };
     private readonly ComboBox _speed = new() { Header = "Speed", ItemsSource = new[] { "Paused", "Normal", "10 times faster", "1 minute per second" }, SelectedIndex = 1, HorizontalAlignment = HorizontalAlignment.Stretch };
@@ -25,7 +25,9 @@ internal sealed partial class DebugWindow : Window
     {
         _schedule = schedule;
         _changed = changed;
-        Title = "Mawqoot debug";
+        Title = "Mawqoot Debug";
+        var icon = Path.Combine(AppContext.BaseDirectory, "Assets", Application.Current.RequestedTheme == ApplicationTheme.Dark ? "WindowIcon-dark.ico" : "WindowIcon-light.ico");
+        AppWindow.SetIcon(icon);
         SystemBackdrop = new MicaBackdrop();
         this.SetWindowSize(460, 860);
 
@@ -56,10 +58,17 @@ internal sealed partial class DebugWindow : Window
             changed();
         };
 
-        Content = new ScrollViewer
+        // The same title bar and heading as the settings window.
+        var bar = new Microsoft.UI.Xaml.Controls.TitleBar { Title = Title, IconSource = new ImageIconSource { ImageSource = new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(new Uri(icon)) } };
+        var heading = new TextBlock { Text = "Debug", Style = (Style)Application.Current.Resources["TitleTextBlockStyle"] };
+        var page = new ScrollViewer
         {
-            Content = new StackPanel { Padding = new(24), Spacing = 14, Children = { _time, _slider, _date, _speed, reset, weather, new TextBlock { Text = "Jump to" }, _jumps, city, isRough, locate } },
+            Content = new StackPanel { Padding = new(24, 8, 24, 24), Spacing = 14, Children = { heading, _time, _slider, _date, _speed, reset, weather, new TextBlock { Text = "Jump to" }, _jumps, city, isRough, locate } },
         };
+        Grid.SetRow(page, 1);
+        Content = new Grid { RowDefinitions = { new() { Height = GridLength.Auto }, new() }, Children = { bar, page } };
+        ExtendsContentIntoTitleBar = true;
+        SetTitleBar(bar);
         Update(Clock.Now);
     }
 

@@ -22,7 +22,12 @@ public sealed partial class MainWindow : Window
     private int _lastPulse = int.MinValue;
     private bool _isPointerOver;
     private bool _isShort;
-    private bool _isNarrow;
+    private bool _isVertical;
+    private Fit _fit;
+    private double _progress;
+
+    // The taskbar library animates for 0.5 s, and the room it reports moves along until then.
+    private readonly DispatcherTimer _settle = new() { Interval = TimeSpan.FromSeconds(0.6) };
 
     internal MainWindow(SystemBackdrop backdrop, Schedule schedule, Settings settings)
     {
@@ -33,7 +38,95 @@ public sealed partial class MainWindow : Window
         SetInk(isDark: false);
         ApplyLayout();
         Update(Clock.Now);
+
+        // The library sets MaxWidth to all the free room on the widget's side of the taskbar.
+        _settle.Tick += (_, _) => Settle();
+        Root.RegisterPropertyChangedCallback(FrameworkElement.MaxWidthProperty, (_, _) => SettleSoon());
+        // On a side taskbar the bar takes whatever length the text leaves.
+        Scaler.SizeChanged += (_, _) => PlaceColumn();
+        Capsule.SizeChanged += (_, _) => FitFace();
+        Column.SizeChanged += (_, _) => ShowProgress();
     }
+
+    /// <summary>The layouts, from the largest. Text is never shrunk to fit: a smaller layout is used instead.</summary>
+    /// <remarks>Across a horizontal taskbar: the name beside or above the time, then "3h 45m" alone, then "3:45" alone.
+    /// Along a side taskbar: the bar below the text, then the text alone.</remarks>
+    internal enum Fit { Full, Stacked, Minimal, Tiny, None }
+
+    /// <summary>The room was measured and the widget may want another width. Gives the room, in effective pixels.</summary>
+    internal event EventHandler<double>? Settled;
+
+    /// <summary>The length along the taskbar that the current layout needs, in effective pixels.</summary>
+    // On a side taskbar it always asks for the whole length, because the library only tells it what it got.
+    internal double WantedWidth => _isVertical ? SideLength : WidthOf(_fit);
+
+    internal Fit CurrentFit => _fit;
+
+    internal static double SmallestWidth => WidthOf(Fit.Tiny);
+
+    private const double SideLength = 172;
+
+    // What the text above the bar needs on a side taskbar: "Next", a name on up to two lines and the time on up to two.
+    private const double SideText = 84;
+
+    internal bool IsVertical
+    {
+        set
+        {
+            if (_isVertical == value) return;
+            _isVertical = value;
+            _fit = Fit.Full;
+            ApplyLayout();
+            Update(Clock.Now);
+            SettleSoon();
+        }
+    }
+
+    // Measured with the widest texts, "0:00:00", "0h 00m" and "00:00", plus the margins around them.
+    private static double WidthOf(Fit fit) => fit switch { Fit.Full => 172, Fit.Stacked => 82, Fit.Minimal => 68, Fit.Tiny => 58, _ => 1 };
+
+    /// <summary>Measures the room again once it stops changing, also when it did not change.</summary>
+    internal void SettleSoon()
+    {
+        _settle.Stop();
+        _settle.Start();
+    }
+
+    private void Settle()
+    {
+        _settle.Stop();
+        var space = Root.MaxWidth;
+        if (double.IsInfinity(space)) return; // Not on the taskbar yet.
+        // On a side taskbar the library reports the thickness instead of the room, but gives all the length it has up to the one asked for.
+        var fit = _isVertical ? SideFitFor(Root.ActualHeight) : FitFor(space);
+        if (fit != _fit)
+        {
+            _fit = fit;
+            ApplyLayout();
+            Update(Clock.Now);
+        }
+
+        Settled?.Invoke(this, space);
+    }
+
+    private Fit FitFor(double space)
+    {
+        foreach (var fit in (ReadOnlySpan<Fit>)[Fit.Full, Fit.Stacked, Fit.Minimal, Fit.Tiny])
+        {
+            if (fit == Fit.Stacked && _isShort) continue; // Two lines do not fit on the small taskbar.
+            if (space >= WidthOf(fit) + Spare(fit)) return fit;
+        }
+
+        return Fit.None;
+    }
+
+    private Fit SideFitFor(double length) =>
+        length >= SideText + 32 + Spare(Fit.Full) ? Fit.Full // The bar is at least 24 long.
+        : length >= SideText + Spare(Fit.Minimal) ? Fit.Minimal
+        : Fit.None;
+
+    // Grows only with room to spare, so a gap right at the edge does not switch back and forth.
+    private double Spare(Fit fit) => fit < _fit ? 6 : 0;
 
     public event EventHandler? DebugRequested;
 
@@ -55,6 +148,13 @@ public sealed partial class MainWindow : Window
 
     public void Update(DateTimeOffset now)
     {
+        // Windows does not always tell a window inside the taskbar that the mouse left, for example after the menu, or when the widget slides away under it.
+        if (_isPointerOver && !(GetCursorPos(out var cursor) && GetWindowRect(WindowNative.GetWindowHandle(this), out var edges) && cursor.X >= edges.X && cursor.X < edges.Width && cursor.Y >= edges.Y && cursor.Y < edges.Height))
+        {
+            _isPointerOver = false;
+            CursorLight.Opacity = 0;
+        }
+
         if (_schedule is not { Current: { } current, Alert: { } alert })
         {
             ShowSky(Sky.Day, null, isNight: false);
@@ -73,12 +173,19 @@ public sealed partial class MainWindow : Window
         ShowSky(outside, weather, isNight);
         var seconds = (int)Math.Ceiling((current.At - now).TotalSeconds); // Negative once the prayer has started.
         var remaining = TimeSpan.FromSeconds(Math.Max(0, seconds));
-        RemainingText.Text = alert.HasArrived ? Text.Get("Now") : Text.Countdown(remaining);
+        // Seconds only where there is room for them; hours and minutes alone read as "3h 45m", and as "3:45" only in the last resort.
+        RemainingText.Text = alert.HasArrived ? Text.Get("Now")
+            : _isVertical ? Text.StackedDuration(remaining)
+            : _fit == Fit.Minimal && remaining.TotalHours >= 1 ? Text.Duration(remaining)
+            : _fit == Fit.Tiny ? Text.ShortCountdown(remaining)
+            : Text.Countdown(remaining);
         ShowName(current, alert.HasArrived);
 
         // The sun stays inside the track at both ends.
-        var sun = Sun.Width / 2 + (Track.Width - Sun.Width) * Math.Clamp(1 - remaining / (current.At - _schedule.Start), 0, 1);
+        _progress = Math.Clamp(1 - remaining / (current.At - _schedule.Start), 0, 1);
+        var sun = Sun.Width / 2 + (Track.Width - Sun.Width) * _progress;
         TrackFill.Width = SunPosition.X = GlowPosition.X = sun;
+        ShowProgress();
 
         var sky = !alert.IsActive ? null : alert.HasArrived ? ArrivedSky : SoonSky;
         ShowLight(sky is null ? outside.Light : sky == SoonSky ? Colors.White : Color.FromArgb(255, 94, 240, 170));
@@ -99,18 +206,25 @@ public sealed partial class MainWindow : Window
     }
 
     // "Next" makes clear that the prayer has not started. Hovering shows the city in its place, or instead of the name where there is only one line.
+    // The minimal layout has no name, so hovering shows it instead of the time.
     private void ShowName(PrayerEvent current, bool hasArrived)
     {
         var city = _isPointerOver ? _settings.Place!.Name : null;
         var caption = !hasArrived ? Text.Get(current.Moment == Moment.FirstThird ? "EndsIn" : "Next") : current.Moment.IsPrayer() ? Text.Get("TimeFor") : null;
-        NameText.Text = _isShort && city is not null ? city : Text.NameOf(current);
+        var fit = _isVertical ? Fit.Full : _fit;
+        var oneLine = _isShort || fit == Fit.Stacked;
+        NameText.Text = oneLine && city is not null ? city : Text.NameOf(current);
         CaptionText.Text = city ?? caption ?? "";
-        CaptionText.Visibility = CaptionText.Text == "" || (_isShort && city is not null) ? Visibility.Collapsed : Visibility.Visible;
+        CaptionText.Visibility = CaptionText.Text == "" || (oneLine && city is not null) || fit != Fit.Full ? Visibility.Collapsed : Visibility.Visible;
+        var timeOnly = fit is Fit.Minimal or Fit.Tiny;
+        NameText.Visibility = timeOnly ? Visibility.Collapsed : Visibility.Visible;
+        if (timeOnly && _isPointerOver) RemainingText.Text = Text.NameOf(current);
 
         // Long names are cut off, never the time.
-        var space = _isNarrow ? Track.Width + 8 : Track.Width - WidthOf(RemainingText) - 8;
+        var space = _isVertical ? Face.Width : fit != Fit.Full ? Track.Width + 8 : Track.Width - WidthOf(RemainingText) - 8;
         CaptionText.MaxWidth = space;
-        NameText.MaxWidth = Math.Max(0, _isShort ? space - WidthOf(CaptionText) : space);
+        NameText.MaxWidth = Math.Max(0, _isShort && fit == Fit.Full ? space - WidthOf(CaptionText) : space);
+        RemainingText.MaxWidth = timeOnly ? space : double.PositiveInfinity;
 
         static double WidthOf(UIElement element)
         {
@@ -168,7 +282,30 @@ public sealed partial class MainWindow : Window
     {
         CaptionText.Foreground = NameText.Foreground = RemainingText.Foreground = TrackFill.Fill = Sun.Fill = new SolidColorBrush(isDark ? Color.FromArgb(255, 43, 23, 0) : Color.FromArgb(255, 255, 250, 235));
         TrackBack.Fill = new SolidColorBrush(isDark ? Color.FromArgb(70, 43, 23, 0) : Color.FromArgb(72, 255, 255, 255));
+        Column.Background = new SolidColorBrush(isDark ? Color.FromArgb(40, 43, 23, 0) : Color.FromArgb(34, 255, 255, 255));
+        ColumnFill.Fill = new SolidColorBrush(isDark ? Color.FromArgb(120, 43, 23, 0) : Color.FromArgb(140, 255, 250, 235));
     }
+
+    // The room inside the capsule, as the border's width is rounded to whole pixels. A pixel less, as the Viewbox rounds too.
+    // There the Viewbox does not scale at all: the names wrap or are cut off instead, so the text keeps its size.
+    private void FitFace()
+    {
+        Scaler.Stretch = _isVertical ? Stretch.None : Stretch.Uniform;
+        Face.Width = _isVertical ? Math.Max(0, Capsule.ActualWidth - Scaler.Margin.Left - Scaler.Margin.Right - 1) : double.NaN;
+    }
+
+    // Starts under the text and keeps the same distance from the edges as the widget's corners, so its corners follow them.
+    private void PlaceColumn()
+    {
+        if (Column.Visibility != Visibility.Visible) return;
+        Column.Margin = new(ColumnInset, Scaler.Margin.Top + Scaler.ActualHeight + 6, ColumnInset, ColumnInset);
+    }
+
+    // The bar fills up from the bottom, and is full when it is time.
+    private void ShowProgress() => ColumnFill.Height = _progress * Column.ActualHeight;
+
+    // With the capsule's radius of 8, an inset of 4 leaves a radius of 4 for the bar.
+    private const double ColumnInset = 4;
 
     // A band of light crosses the capsule. An alert also blinks: gold with near white, so the dark text stays readable, and green with the sky.
     private void Pulse(int blinks)
@@ -208,24 +345,40 @@ public sealed partial class MainWindow : Window
     private void ApplyLayout()
     {
         // The small taskbar is 32 epx thick. A side taskbar is too narrow for the name and time on one line.
-        _isNarrow = Root.ActualWidth is > 0 and < 100;
-        _isShort = !_isNarrow && Root.ActualHeight is > 0 and < 40;
+        // Decided by the taskbar, never by the width, which only says how crowded it is.
+        var side = _isVertical;
+        _isShort = !side && Root.ActualHeight is > 0 and < 40;
+        var fit = side ? Fit.Full : _fit;
+        var stacked = fit == Fit.Stacked;
+        var timeOnly = fit is Fit.Minimal or Fit.Tiny;
+        Plate.Visibility = _fit == Fit.None ? Visibility.Collapsed : Visibility.Visible;
+        Root.IsHitTestVisible = _fit != Fit.None; // Hidden, it must not catch clicks on the taskbar.
 
-        // Default: "Next" above the name, the time beside both. Small: all on one line. Side: all below each other.
-        Place(CaptionText, 0, 0, columns: _isShort ? 1 : _isNarrow ? 3 : 2);
-        Place(NameText, _isShort ? 0 : 1, _isShort ? 1 : 0, columns: _isShort ? 1 : _isNarrow ? 3 : 2);
-        Place(RemainingText, _isNarrow ? 2 : 0, _isNarrow ? 0 : 2, columns: _isNarrow ? 3 : 1, rows: _isShort || _isNarrow ? 1 : 2);
+        // Default: "Next" above the name, the time beside both. Small: all on one line.
+        // Stacked: the name above the time. Minimal and tiny: only the time.
+        // Side: all below each other at the top, and the bar down to the end below them.
+        Place(CaptionText, 0, 0, columns: _isShort ? 1 : side ? 3 : 2);
+        Place(NameText, _isShort || stacked ? 0 : 1, _isShort ? 1 : 0, columns: stacked || side ? 3 : _isShort ? 1 : 2);
+        Place(RemainingText, side ? 2 : stacked ? 1 : 0, side || stacked || timeOnly ? 0 : 2, columns: side || stacked || timeOnly ? 3 : 1, rows: _isShort || side || stacked || timeOnly ? 1 : 2);
 
-        (CaptionText.FontSize, CaptionText.LineHeight) = (10, _isShort ? 16 : 11);
-        (NameText.FontSize, NameText.LineHeight) = _isNarrow ? (11, 13) : _isShort ? (12, 16) : (14, 16);
-        (RemainingText.FontSize, RemainingText.LineHeight) = _isNarrow ? (12, 16) : _isShort ? (14, 16) : (20, 24);
-        NameText.TextWrapping = _isNarrow ? TextWrapping.Wrap : TextWrapping.NoWrap;
-        CaptionText.HorizontalAlignment = NameText.HorizontalAlignment = _isNarrow ? HorizontalAlignment.Center : HorizontalAlignment.Left;
-        RemainingText.HorizontalAlignment = _isNarrow ? HorizontalAlignment.Center : HorizontalAlignment.Right;
+        (CaptionText.FontSize, CaptionText.LineHeight) = (10, _isShort ? 16 : side ? 12 : 11);
+        (NameText.FontSize, NameText.LineHeight) = side ? (11, 13) : stacked ? (12, 14) : _isShort ? (12, 16) : (14, 16);
+        (RemainingText.FontSize, RemainingText.LineHeight) = side ? (14, 15) : stacked ? (16, 16) : _isShort ? (14, 16) : fit == Fit.Minimal ? (15, 20) : fit == Fit.Tiny ? (16, 20) : (20, 24);
+        NameText.TextWrapping = side ? TextWrapping.Wrap : TextWrapping.NoWrap;
+        NameText.MaxLines = side ? 2 : 0;
+        CaptionText.HorizontalAlignment = NameText.HorizontalAlignment = side ? HorizontalAlignment.Center : HorizontalAlignment.Left;
+        RemainingText.HorizontalAlignment = side || timeOnly ? HorizontalAlignment.Center : stacked ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+        RemainingText.HorizontalTextAlignment = side ? TextAlignment.Center : TextAlignment.Left; // The hours above the minutes.
+        RemainingText.Margin = new(0, side ? 2 : 0, 0, 0);
         CaptionText.Margin = new(0, 0, _isShort ? 4 : 0, 0);
 
-        Track.Width = _isNarrow ? 34 : 146;
-        Track.Margin = new(0, _isNarrow ? 6 : _isShort ? 0 : 1, 0, 0);
+        // Across the taskbar the sun travels along a track; along it a bar fills the rest of the widget.
+        Track.Visibility = side ? Visibility.Collapsed : Visibility.Visible;
+        Column.Visibility = side && _fit == Fit.Full ? Visibility.Visible : Visibility.Collapsed;
+        Scaler.VerticalAlignment = side ? VerticalAlignment.Top : VerticalAlignment.Stretch;
+        FitFace();
+        Track.Width = stacked ? 56 : fit == Fit.Minimal ? 50 : fit == Fit.Tiny ? 40 : 146;
+        Track.Margin = new(0, _isShort || stacked || timeOnly ? 0 : 1, 0, 0);
         // Reaches every edge of the widget, wherever the mouse is.
         var reach = Math.Max(Root.ActualWidth, Root.ActualHeight);
         CursorSpot.Width = CursorSpot.Height = 2 * reach;
@@ -233,8 +386,9 @@ public sealed partial class MainWindow : Window
         Canvas.SetTop(CursorSpot, -reach);
 
         // The same gap as taskbar buttons.
-        Plate.Margin = _isNarrow || _isShort ? new(2) : new(2, 4, 2, 4);
-        Scaler.Margin = _isNarrow ? new(1, 6, 1, 6) : new(8, 1, 8, 1);
+        Plate.Margin = side || _isShort ? new(2) : new(2, 4, 2, 4);
+        Scaler.Margin = side ? new(2, 7, 2, 0) : stacked ? new(8, 0, 8, 0) : timeOnly ? new(6, 1, 6, 1) : new(8, 1, 8, 1);
+        PlaceColumn();
 
         static void Place(FrameworkElement element, int row, int column, int columns, int rows = 1)
         {
@@ -249,6 +403,7 @@ public sealed partial class MainWindow : Window
     {
         ApplyLayout();
         Update(Clock.Now);
+        if (_isVertical) SettleSoon(); // There, only the length shows how crowded the taskbar is.
     }
 
     private void OnPointerEntered(object sender, PointerRoutedEventArgs e)
@@ -283,7 +438,7 @@ public sealed partial class MainWindow : Window
 
     private void OnRightTapped(object sender, RightTappedRoutedEventArgs e) => ShowMenu();
 
-    private void ShowMenu()
+    internal void ShowMenu()
     {
         GetCursorPos(out var cursor);
         var menu = new MenuWindow(cursor);

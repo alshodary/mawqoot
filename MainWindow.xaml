@@ -217,7 +217,16 @@
                     </Ellipse>
                 </Canvas>
 
-                <!--  Shrinks the content when the taskbar is too small or crowded for it.  -->
+                <!--  On a side taskbar: how far it is to the prayer, from below the text to the end of the widget. The corners clip the fill.  -->
+                <Grid
+                    x:Name="Column"
+                    CornerRadius="4"
+                    IsHitTestVisible="False"
+                    Visibility="Collapsed">
+                    <Rectangle x:Name="ColumnFill" VerticalAlignment="Bottom" />
+                </Grid>
+
+                <!--  Only for a moment while the taskbar changes: a smaller layout replaces it once the room is measured.  -->
                 <Viewbox x:Name="Scaler" StretchDirection="DownOnly">
                     <Grid x:Name="Face">
                         <Grid.ColumnDefinitions>
