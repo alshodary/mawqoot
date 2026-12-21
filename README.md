@@ -30,12 +30,12 @@ You need **Windows 11** on a 64-bit PC. Choose one:
 
 | | Download | Then |
 |---|---|---|
-| **Installer** (recommended) | [Mawqoot-Setup.exe](https://github.com/alshodary/mawqoot/releases/latest/download/Mawqoot-Setup.exe) | Open it and follow the steps. No administrator needed. |
 | **Zip** | [Mawqoot-portable.zip](https://github.com/alshodary/mawqoot/releases/latest/download/Mawqoot-portable.zip) | Right-click it, choose **Extract All**, put the folder somewhere permanent, and open **mawqoot.exe** in it. |
 
-Both include everything Mawqoot needs. The installer also adds Mawqoot to the Start menu and can start it with Windows. With the zip, turn on **Settings > Start with Windows** yourself, and turn it off and on again if you move the folder.
+**Start Mawqoot on Windows startup**
+After running mawqoot.exe, right click on the widget and open **Settings**, then turn on **Start with Windows** yourself, and turn it off and on again if you move the folder.
 
-**Windows may say "Windows protected your PC".** The downloads are not signed yet, so Windows does not know who made them. Only download Mawqoot from this page. To continue, choose **More info**, then **Run anyway**. A Microsoft Store version without this message is planned.
+**Windows may say "Windows protected your PC".** The downloads are not signed yet, so Windows does not know who made them. Only download Mawqoot from this page. To continue, choose **More info**, then **Run anyway**. A Microsoft Store version without this message is in the works ان شاء الله.
 
 ## First steps
 
