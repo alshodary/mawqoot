@@ -11,6 +11,9 @@ namespace mawqoot;
 
 public partial class App : Application
 {
+    /// <summary>The logo for title bars, Alt+Tab and Task Manager, in the theme of the app.</summary>
+    internal static string WindowIcon => Path.Combine(AppContext.BaseDirectory, "Assets", Current.RequestedTheme == ApplicationTheme.Dark ? "WindowIcon-dark.ico" : "WindowIcon-light.ico");
+
     // The library gives up measuring taskbar buttons after 15 s, but waits forever if there is no taskbar at all.
     private static readonly TimeSpan AttachTimeout = TimeSpan.FromSeconds(30);
 

@@ -34,6 +34,7 @@ public sealed partial class MainWindow : Window
         _schedule = schedule;
         _settings = settings;
         InitializeComponent();
+        AppWindow.SetIcon(App.WindowIcon); // Task Manager shows the icon of this window.
         SystemBackdrop = backdrop;
         SetInk(isDark: false);
         ApplyLayout();

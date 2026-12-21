@@ -58,6 +58,7 @@ public sealed partial class PanelWindow : Window
         _weather = weather;
         _widget = widget;
         InitializeComponent();
+        AppWindow.SetIcon(App.WindowIcon);
         _compositor = ElementCompositionPreview.GetElementVisual(Rows).Compositor;
         _easing = _compositor.CreateCubicBezierEasingFunction(new(0.23f, 1), new(0.32f, 1));
         SystemBackdrop = new WinUIEx.TransparentTintBackdrop(); // Not acrylic: some PCs show that as solid black.

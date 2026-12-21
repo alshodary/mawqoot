@@ -23,6 +23,7 @@ internal sealed partial class MenuWindow : Window
         var isLight = Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize", "SystemUsesLightTheme", 1) is not 0;
         var anchor = new Grid { RequestedTheme = isLight ? ElementTheme.Light : ElementTheme.Dark };
         Content = anchor;
+        AppWindow.SetIcon(App.WindowIcon);
         // The solid color Windows uses without transparency, because the blur shows gray on PCs that cannot do it.
         _menu.MenuFlyoutPresenterStyle = new Style(typeof(MenuFlyoutPresenter))
         {

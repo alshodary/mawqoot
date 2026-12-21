@@ -15,7 +15,9 @@ internal sealed class TrayCountdown : IDisposable
     /// <param name="menu">The icon was right-clicked.</param>
     public TrayCountdown(Action selected, Action menu)
     {
-        _icon = new TrayIcon(1, default(IconId), "Mawqoot");
+        // Windows keeps the first picture for Taskbar settings, so it starts as the logo, not empty.
+        _shown = LoadImageW(0, Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.ico"), 1, IconSize(), IconSize(), 0x10); // An icon, from the file.
+        _icon = new TrayIcon(1, new IconId { Value = (ulong)_shown }, "Mawqoot");
         _icon.Selected += (_, _) => selected();
         _icon.ContextMenu += (_, _) => menu();
     }
@@ -37,7 +39,7 @@ internal sealed class TrayCountdown : IDisposable
         if (!_icon.IsVisible) return;
         if (_icon.Tooltip != tooltip) _icon.Tooltip = tooltip;
 
-        var size = GetSystemMetricsForDpi(SmallIconWidth, GetDpiForWindow(FindWindowW("Shell_TrayWnd", null)));
+        var size = IconSize();
         var key = $"{text}|{background}|{ink}|{size}";
         if (key == _key) return; // Drawn once a minute at most, not every second.
         _key = key;
@@ -47,6 +49,8 @@ internal sealed class TrayCountdown : IDisposable
         if (_shown != 0) DestroyIcon(_shown);
         _shown = icon;
     }
+
+    private static int IconSize() => GetSystemMetricsForDpi(SmallIconWidth, GetDpiForWindow(FindWindowW("Shell_TrayWnd", null)));
 
     public void Dispose()
     {
@@ -157,6 +161,7 @@ internal sealed class TrayCountdown : IDisposable
     private struct Extent { public int Width, Height; }
 
     [DllImport("user32.dll")] private static extern int GetSystemMetricsForDpi(int index, uint dpi);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern nint LoadImageW(nint instance, string name, uint type, int width, int height, uint flags);
     [DllImport("user32.dll")] private static extern uint GetDpiForWindow(nint window);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern nint FindWindowW(string className, string? title);
     [DllImport("user32.dll")] private static extern nint CreateIconIndirect(ref IconInfo info);

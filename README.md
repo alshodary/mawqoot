@@ -41,9 +41,9 @@ After running mawqoot.exe, right click on the widget and open **Settings**, then
 
 1. On the welcome page, choose **Use my location** or search for your city, then finish. The widget appears on the taskbar.
 2. **Click the widget** to see all times of the day. Scroll or click a time to open it, and click the bell on a card to change its alert.
-3. **Right-click the widget** for Settings, or to close Mawqoot.
+3. **Right-click the widget** for Settings, or to quit Mawqoot.
 
-<img src="docs/menu.png" width="300" alt="The right-click menu with Settings and Close">
+<img src="docs/menu.png" width="300" alt="The right-click menu with Settings and Quit">
 
 | I want to… | Do this |
 |---|---|
@@ -60,10 +60,11 @@ After running mawqoot.exe, right click on the widget and open **Settings**, then
 ## Problems?
 
 - **The widget is missing:** Start Mawqoot again with **mawqoot.exe** from the zip folder. If the taskbar has no room, choose another position in Settings.
+- **The widget is gone, and Mawqoot says it moved next to the clock:** When the taskbar is too full for the widget, Mawqoot shows the time left as a small icon next to the clock instead, and the widget comes back when there is room. Windows hides new icons there at first: select **^** next to the clock to find it, or turn on Windows Settings > Personalization > Taskbar > Other system tray icons > **Mawqoot** to always show it.
 - **The widget is not where I chose:** *Far left* and *Next to the Start button* need centered taskbar icons: Windows Settings > Personalization > Taskbar > Taskbar behaviors.
 - **The times differ from my mosque:** Mosques often round or add minutes. Choose the method your mosque uses, then correct the rest with the minutes in Settings.
 - **It does not start with Windows:** First check Mawqoot Settings > Start with Windows is turned on. If that does not solve the problem check Windows Settings > Apps > Startup.
-- **Remove it:** Zip: turn off **Start with Windows** in Settings, close Mawqoot, and delete the folder and `%LOCALAPPDATA%\mawqoot`.
+- **Remove it:** Zip: turn off **Start with Windows** in Settings, quit Mawqoot, and delete the folder and `%LOCALAPPDATA%\mawqoot`.
 
 Still stuck, or have an idea? Write to [contact@ithqanonline.com](mailto:contact@ithqanonline.com) or [open an issue](https://github.com/alshodary/mawqoot/issues).
 

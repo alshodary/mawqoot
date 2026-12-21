@@ -26,7 +26,7 @@ internal sealed partial class DebugWindow : Window
         _schedule = schedule;
         _changed = changed;
         Title = "Mawqoot Debug";
-        var icon = Path.Combine(AppContext.BaseDirectory, "Assets", Application.Current.RequestedTheme == ApplicationTheme.Dark ? "WindowIcon-dark.ico" : "WindowIcon-light.ico");
+        var icon = App.WindowIcon;
         AppWindow.SetIcon(icon);
         SystemBackdrop = new MicaBackdrop();
         this.SetWindowSize(460, 860);
