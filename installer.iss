@@ -2,7 +2,7 @@
 [Setup]
 AppId={{7C1D2A54-3E0B-4B57-9E0B-5B0C6B1F4E21}
 AppName=Mawqoot
-AppVersion=1.0.0
+AppVersion=1.1.0
 AppPublisher=The Ithqan Foundry
 AppPublisherURL=https://github.com/alshodary/mawqoot
 AppSupportURL=mailto:contact@ithqanonline.com
