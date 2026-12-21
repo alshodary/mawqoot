@@ -32,7 +32,7 @@ You need **Windows 11** on a 64-bit PC. Choose one:
 |---|---|---|
 | **Zip** | [Mawqoot-portable.zip](https://github.com/alshodary/mawqoot/releases/latest/download/Mawqoot-portable.zip) | Right-click it, choose **Extract All**, put the folder somewhere permanent, and open **mawqoot.exe** in it. |
 
-**Start Mawqoot on Windows startup**
+**Start Mawqoot on Windows startup:**
 After running mawqoot.exe, right click on the widget and open **Settings**, then turn on **Start with Windows** yourself, and turn it off and on again if you move the folder.
 
 **Windows may say "Windows protected your PC".** The downloads are not signed yet, so Windows does not know who made them. Only download Mawqoot from this page. To continue, choose **More info**, then **Run anyway**. A Microsoft Store version without this message is in the works ان شاء الله.
@@ -53,16 +53,17 @@ After running mawqoot.exe, right click on the widget and open **Settings**, then
 | Move the widget | Settings > **Position on the taskbar** |
 | Hear alerts during Do Not Disturb | Settings > **Alert me during Do Not Disturb** |
 | See another day or city | Click the date, or **Another city**, in the panel |
+| Start Mawqoot on Startup automatically | Settings > **Start with Windows** |
 
 <img src="docs/settings.png" width="620" alt="The Settings page, in the style of Windows 11 settings">
 
 ## Problems?
 
-- **The widget is missing.** Start Mawqoot again from the Start menu, or with **mawqoot.exe** if you use the zip. If the taskbar has no room, choose another position in Settings.
-- **The widget is not where I chose.** *Far left* and *Next to the Start button* need centered taskbar icons: Windows Settings > Personalization > Taskbar > Taskbar behaviors.
-- **The times differ from my mosque.** Mosques often round or add minutes. Choose the method your mosque uses, then correct the rest with the minutes in Settings.
-- **It does not start with Windows.** Check Windows Settings > Apps > Startup.
-- **Remove it.** Installer: Windows Settings > Apps > Installed apps > Mawqoot > Uninstall. Zip: turn off **Start with Windows** in Settings, close Mawqoot, and delete the folder and `%LOCALAPPDATA%\mawqoot`.
+- **The widget is missing:** Start Mawqoot again with **mawqoot.exe** from the zip folder. If the taskbar has no room, choose another position in Settings.
+- **The widget is not where I chose:** *Far left* and *Next to the Start button* need centered taskbar icons: Windows Settings > Personalization > Taskbar > Taskbar behaviors.
+- **The times differ from my mosque:** Mosques often round or add minutes. Choose the method your mosque uses, then correct the rest with the minutes in Settings.
+- **It does not start with Windows:** First check Mawqoot Settings > Start with Windows is turned on. If that does not solve the problem check Windows Settings > Apps > Startup.
+- **Remove it:** Zip: turn off **Start with Windows** in Settings, close Mawqoot, and delete the folder and `%LOCALAPPDATA%\mawqoot`.
 
 Still stuck, or have an idea? Write to [contact@ithqanonline.com](mailto:contact@ithqanonline.com) or [open an issue](https://github.com/alshodary/mawqoot/issues).
 
