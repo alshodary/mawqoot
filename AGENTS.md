@@ -18,9 +18,6 @@ A sample of the commands it provides:
 |---------|-----------|
 | `winapp run` | Build and launch the app with full MSIX package identity |
 | `winapp find-ui "<query>"` | Find a working WinUI code example before writing a control from scratch |
-| `winapp ui inspect -a <app>` | Inspect the running app's UI element tree |
-| `winapp ui invoke\|set-value\|send-keys` | Drive the UI to verify a change works |
-| `winapp ui screenshot -a <app>` | Capture the window as a PNG |
 | `winapp manifest` | Create and modify `Package.appxmanifest` |
 | `winapp package` / `winapp sign` | Build and code-sign an MSIX for distribution |
 | `winapp cert` | Create a development signing certificate |
@@ -48,17 +45,3 @@ winapp --help
 winapp <command> --help
 winapp --cli-schema      # full command tree as JSON, for tooling
 ```
-
-## WinUI skills
-
-The [WinUI plugin](https://github.com/microsoft/WinAppCli/tree/main/plugins/winui)
-provides skills for design, development, UI testing, and packaging.
-Install it for GitHub Copilot CLI with:
-
-```powershell
-copilot plugin marketplace add microsoft/WinAppCli
-copilot plugin install winui@winappcli
-```
-
-For Claude Code or Codex, follow the
-[installation instructions](https://github.com/microsoft/WinAppCli#-using-with-ai-coding-agents).

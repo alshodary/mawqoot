@@ -82,8 +82,8 @@ public sealed partial class PanelWindow : Window
         AutomationProperties.SetName(PreviousButton, Text.Get("PreviousDay"));
         AutomationProperties.SetName(NextButton, Text.Get("NextDay"));
         CityText.Foreground = DateText.Foreground = _ink;
-        CountryText.Foreground = HijriText.Foreground = EditIcon.Foreground = _dimInk;
-        CityText.FontFamily = DateText.FontFamily = CountryText.FontFamily = HijriText.FontFamily = CityBox.FontFamily = CityList.FontFamily = NoCityText.FontFamily = OtherCityText.FontFamily = BackButton.FontFamily = s_latin;
+        CountryText.Foreground = MethodText.Foreground = HijriText.Foreground = EditIcon.Foreground = _dimInk;
+        CityText.FontFamily = DateText.FontFamily = CountryText.FontFamily = MethodText.FontFamily = HijriText.FontFamily = CityBox.FontFamily = CityList.FontFamily = NoCityText.FontFamily = OtherCityText.FontFamily = BackButton.FontFamily = s_latin;
 
         Cloak(true); // Until it has its size and place, as Windows would show it large for a moment.
         AppWindow.SetPresenter(OverlappedPresenter.CreateForContextMenu());
@@ -161,7 +161,9 @@ public sealed partial class PanelWindow : Window
         var isOwn = _view == _schedule;
         (CityText.Text, CountryText.Text, _country) = (city, country, country);
         EditIcon.Visibility = isOwn ? Visibility.Visible : Visibility.Collapsed;
-        AutomationProperties.SetName(PlaceButton, isOwn ? Text.Format("ChangePlace", $"{city}, {country}") : $"{city}, {country}. {Text.Get("OtherCity")}");
+        MethodText.Visibility = isOwn ? Visibility.Collapsed : Visibility.Visible;
+        MethodText.Text = Text.Format("MethodUsed", Text.Get("Method_" + _view.Method));
+        AutomationProperties.SetName(PlaceButton, isOwn ? Text.Format("ChangePlace", $"{city}, {country}") : $"{city}, {country}. {MethodText.Text}. {Text.Get("OtherCity")}");
     }
 
     // The night belongs to the day before it, so this can be yesterday.
@@ -540,18 +542,7 @@ public sealed partial class PanelWindow : Window
 
     private void ShowCity(City city)
     {
-        // The user's own minutes are for their own mosque, and their own method is for their own country.
-        var settings = new Settings
-        {
-            Place = new(city.Name, city.CountryCode, city.Latitude, city.Longitude),
-            Method = city.CountryCode == _settings.Place!.CountryCode ? _settings.Method : null,
-            HanafiAsr = _settings.HanafiAsr,
-            FarNorthRule = _settings.FarNorthRule,
-            NightEndsAtSunrise = _settings.NightEndsAtSunrise,
-            HijriDaysAdded = _settings.HijriDaysAdded,
-            Modes = _settings.Modes,
-            ShowWeather = _settings.ShowWeather,
-        };
+        var settings = _settings.ForCity(new(city.Name, city.CountryCode, city.Latitude, city.Longitude));
         _view = new(settings, ClockRules.GetZone(city.TimeZone));
         _viewWeather = new(settings);
         Show(city.Name, city.Country, _day);

@@ -46,6 +46,134 @@
                     </controls:SettingsCard.Description>
                     <Button x:Uid="DetectButton" Click="OnDetect" />
                 </controls:SettingsCard>
+                <!--  After moving with settings that were made for another place: those and the default ones, side by side.  -->
+                <Border
+                    x:Name="MoveCard"
+                    Padding="16"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource ControlCornerRadius}">
+                    <StackPanel Spacing="12">
+                        <TextBlock
+                            x:Name="MoveTitle"
+                            AutomationProperties.LiveSetting="Polite"
+                            Style="{StaticResource BodyStrongTextBlockStyle}"
+                            TextWrapping="Wrap" />
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Border
+                                Grid.RowSpan="3"
+                                Grid.Column="0"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{StaticResource ControlCornerRadius}" />
+                            <Grid
+                                Grid.Column="0"
+                                Margin="16,14,16,0"
+                                ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    x:Name="PreviousTitle"
+                                    Style="{StaticResource BodyStrongTextBlockStyle}"
+                                    TextWrapping="Wrap" />
+                                <TextBlock
+                                    x:Name="PreviousInUse"
+                                    x:Uid="MoveInUse"
+                                    Grid.Column="1"
+                                    Margin="0,2,0,0"
+                                    Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}" />
+                            </Grid>
+                            <TextBlock
+                                x:Name="PreviousText"
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                Margin="16,6,16,0"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                LineHeight="22"
+                                TextWrapping="Wrap" />
+                            <Button
+                                x:Name="PreviousButton"
+                                Grid.Row="2"
+                                Grid.Column="0"
+                                Margin="16,14,16,16"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                Click="OnUseChoices">
+                                <TextBlock
+                                    x:Name="PreviousLabel"
+                                    HorizontalTextAlignment="Center"
+                                    TextWrapping="Wrap" />
+                            </Button>
+                            <Border
+                                Grid.RowSpan="3"
+                                Grid.Column="1"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{StaticResource ControlCornerRadius}" />
+                            <Grid
+                                Grid.Column="1"
+                                Margin="16,14,16,0"
+                                ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    x:Name="DefaultTitle"
+                                    Style="{StaticResource BodyStrongTextBlockStyle}"
+                                    TextWrapping="Wrap" />
+                                <TextBlock
+                                    x:Name="DefaultInUse"
+                                    x:Uid="MoveInUse"
+                                    Grid.Column="1"
+                                    Margin="0,2,0,0"
+                                    Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}" />
+                            </Grid>
+                            <TextBlock
+                                x:Name="DefaultText"
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Margin="16,6,16,0"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                LineHeight="22"
+                                TextWrapping="Wrap" />
+                            <Button
+                                x:Name="DefaultButton"
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="16,14,16,16"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                Click="OnDefaultChoices">
+                                <TextBlock
+                                    x:Name="DefaultLabel"
+                                    HorizontalTextAlignment="Center"
+                                    TextWrapping="Wrap" />
+                            </Button>
+                        </Grid>
+                        <HyperlinkButton
+                            x:Name="EditButton"
+                            x:Uid="EditButton"
+                            HorizontalAlignment="Center"
+                            Click="OnEditChoices" />
+                    </StackPanel>
+                </Border>
                 <controls:SettingsCard x:Name="CityCard" x:Uid="CityCard">
                     <controls:SettingsCard.HeaderIcon>
                         <FontIcon Glyph="&#xE721;" />

@@ -187,6 +187,13 @@
                             HorizontalAlignment="Left"
                             FontSize="13"
                             TextTrimming="CharacterEllipsis" />
+                        <!--  Only for another city, where the times may follow another method than its mosques.  -->
+                        <TextBlock
+                            x:Name="MethodText"
+                            MaxWidth="200"
+                            HorizontalAlignment="Left"
+                            FontSize="13"
+                            TextWrapping="Wrap" />
                     </StackPanel>
                 </Button>
                 <Button

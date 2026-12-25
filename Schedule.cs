@@ -32,6 +32,9 @@ internal sealed class Schedule(Settings settings, DateTimeZone? zone = null)
 
     public PrayerAlert? Alert { get; private set; }
 
+    /// <summary>The user's choice, or else the one of the country. Needs a location.</summary>
+    public CalculationMethod Method => settings.Method ?? PrayerTimes.MethodFor(settings.Place!.CountryCode);
+
     // Worked out from the clock every time, so sleep, clock changes and new settings need no special handling.
     public AlertEvent Tick(DateTimeOffset now)
     {
@@ -129,7 +132,7 @@ internal sealed class Schedule(Settings settings, DateTimeZone? zone = null)
     private DateTimeOffset[] GetTimes(DateOnly date)
     {
         var place = settings.Place!;
-        var times = PrayerTimes.Calculate(date, place.Latitude, place.Longitude, settings.Method ?? PrayerTimes.MethodFor(place.CountryCode), settings.HanafiAsr, settings.FarNorthRule);
+        var times = PrayerTimes.Calculate(date, place.Latitude, place.Longitude, Method, settings.HanafiAsr, settings.FarNorthRule);
         return [.. times.Select((time, i) => time.AddMinutes(settings.MinutesAdded.GetValueOrDefault((Moment)i)))];
     }
 
@@ -176,5 +179,9 @@ internal sealed class Schedule(Settings settings, DateTimeZone? zone = null)
 
         var apia = new Schedule(new() { Place = new("Apia", "WS", -13.8333, -171.7667) }, ClockRules.GetZone("Pacific/Apia")).GetCalendarDay(new(2026, 12, 18));
         Debug.Assert(apia[(int)Moment.Dhuhr] is { IsJumuah: true, At: { Day: 18, Hour: 12 or 13 } }, "Another place has its own clock and calendar");
+
+        var own = new Settings { Place = settings.Place, Method = CalculationMethod.Egypt, HanafiAsr = true, HijriDaysAdded = 1, MinutesAdded = { [Moment.Dhuhr] = 5 } };
+        var (abroad, nearby) = (own.ForCity(new("Apia", "WS", -13.8333, -171.7667)), own.ForCity(new("Riyadh", "SA", 24.6877, 46.7219)));
+        Debug.Assert(abroad is { Place.Name: "Apia", Method: null, HanafiAsr: true, HijriDaysAdded: 1, MinutesAdded.Count: 0 } && nearby.Method == CalculationMethod.Egypt && own is { Place.Name: "Makkah", Method: CalculationMethod.Egypt, MinutesAdded.Count: 1 }, "Another city keeps the user's choices, but not the minutes or another country's method");
     }
 }

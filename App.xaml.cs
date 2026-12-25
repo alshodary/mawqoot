@@ -50,6 +50,7 @@ public partial class App : Application
     public App()
     {
         PrayerAlert.SelfCheck();
+        Settings.SelfCheck();
         Schedule.SelfCheck();
         PlaceWatch.SelfCheck();
         Weather.SelfCheck();
@@ -180,8 +181,7 @@ public partial class App : Application
         switch (PlaceWatch.Decide(current, _settings.DetectPlace, fix, _foundPlace, _settings.DeclinedPlace))
         {
             case PlaceChange.Update:
-                UsePlace(fix.Place);
-                if (PlaceWatch.IsFar(current, fix.Place)) NotifyPlace(() => Notifier.ShowPlaceUpdated(Cities.FullNameOf(fix.Place)));
+                if (!UsePlace(fix.Place) && PlaceWatch.IsFar(current, fix.Place)) NotifyPlace(() => Notifier.ShowPlaceUpdated(Cities.FullNameOf(fix.Place)));
                 break;
             case PlaceChange.Ask:
                 _foundPlace = fix.Place;
@@ -190,13 +190,16 @@ public partial class App : Application
         }
     }
 
-    private void UsePlace(Place place)
+    /// <returns>Whether the user was asked about their settings.</returns>
+    private bool UsePlace(Place place)
     {
-        _settings.Place = place;
-        _foundPlace = _settings.DeclinedPlace = null;
+        var isAsking = _settings.MoveTo(place);
+        _foundPlace = null;
         SaveSettings();
         _settingsWindow?.ShowPlace();
         OnTick();
+        if (isAsking) NotifyPlace(() => Notifier.AskAboutMove(Cities.FullNameOf(place), _settings.Question!));
+        return isAsking;
     }
 
     private static void NotifyPlace(Action show)
@@ -289,6 +292,11 @@ public partial class App : Application
             _settings.DeclinedPlace = _foundPlace;
             _foundPlace = null;
             SaveSettings();
+        }
+        else if (action == Notifier.ReviewSettings)
+        {
+            ShowSettings();
+            _settingsWindow!.FocusQuestion();
         }
         else if (action == Notifier.Snooze) _schedule.Alert?.Snooze();
         else if (action == Notifier.Dismiss) _schedule.Dismiss(now);

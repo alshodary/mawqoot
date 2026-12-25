@@ -10,6 +10,7 @@ internal static class Notifier
     public const string Snooze = "snooze";
     public const string UsePlace = "use-place";
     public const string KeepPlace = "keep-place";
+    public const string ReviewSettings = "review-settings";
 
     // One tag, so a new notification replaces the previous one.
     private const string Tag = "prayer";
@@ -57,6 +58,11 @@ internal static class Notifier
 
     public static void ShowPlaceUpdated(string place) =>
         ShowPlace(new AppNotificationBuilder().AddText(Text.Format("PlaceUpdated", place)).AddText(Text.Get("PlaceUpdatedBody")));
+
+    /// <summary>The place changed, and the user has to look at their settings for it.</summary>
+    public static void AskAboutMove(string place, MoveQuestion question) =>
+        ShowPlace(new AppNotificationBuilder().AddText(Text.Format("PlaceUpdated", place)).AddText(Text.Format("MoveNotice_" + question.Kind, question.From.Place.Name))
+            .AddButton(new AppNotificationButton(Text.Get("MoveReview")).AddArgument("action", ReviewSettings)));
 
     public static void AskPlace(Place found, Place current) =>
         ShowPlace(new AppNotificationBuilder().AddText(Text.Format("PlaceAsk", Cities.FullNameOf(found))).AddText(Text.Format("PlaceAskBody", Cities.FullNameOf(current)))

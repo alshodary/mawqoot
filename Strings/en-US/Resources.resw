@@ -69,6 +69,7 @@
   <data name="NextDay" xml:space="preserve"><value>Next day</value></data>
   <data name="BackToNow" xml:space="preserve"><value>Back to now</value></data>
   <data name="OtherCity" xml:space="preserve"><value>Another city</value></data>
+  <data name="MethodUsed" xml:space="preserve"><value>Method: {0}</value></data>
 
   <!-- Kinds of alert, also on the bell in the panel -->
   <data name="Mode_Hidden" xml:space="preserve"><value>Don't show</value></data>
@@ -108,6 +109,10 @@
   <data name="PlaceAsk" xml:space="preserve"><value>Are you in {0}?</value></data>
   <data name="PlaceAskBody" xml:space="preserve"><value>Mawqoot is showing times for {0}.</value></data>
   <data name="PlaceKeep" xml:space="preserve"><value>Keep {0}</value></data>
+  <data name="MoveNotice_UseHere" xml:space="preserve"><value>You changed some settings in {0}. Do you want to use them here too?</value></data>
+  <data name="MoveNotice_StillFits" xml:space="preserve"><value>Your settings from {0} are still in use. Do they fit here too?</value></data>
+  <data name="MoveNotice_Restored" xml:space="preserve"><value>Your settings from last time are in use again.</value></data>
+  <data name="MoveReview" xml:space="preserve"><value>Review settings</value></data>
   <data name="HoursShort" xml:space="preserve"><value>{0}h</value></data>
   <data name="MinutesShort" xml:space="preserve"><value>{0}m</value></data>
   <data name="HoursMinutesShort" xml:space="preserve"><value>{0}h {1}m</value></data>
@@ -126,6 +131,20 @@
   <data name="LocationHeading.Text" xml:space="preserve"><value>Location</value></data>
   <data name="PlaceCard.Header" xml:space="preserve"><value>Your city</value></data>
   <data name="DetectButton.Content" xml:space="preserve"><value>Use my location</value></data>
+  <data name="MoveTitle_UseHere" xml:space="preserve"><value>Use your settings from {0} here too?</value></data>
+  <data name="MoveTitle_StillFits" xml:space="preserve"><value>Do your settings from {0} fit here too?</value></data>
+  <data name="MoveTitle_Restored" xml:space="preserve"><value>Welcome back. Your settings from last time are in use again.</value></data>
+  <data name="MoveMinutes" xml:space="preserve"><value>Minutes added: {0}</value></data>
+  <data name="MoveHijri" xml:space="preserve"><value>Hijri date: {0}</value></data>
+  <data name="MoveFrom" xml:space="preserve"><value>Settings from {0}</value></data>
+  <data name="MoveDefault" xml:space="preserve"><value>Default for {0}</value></data>
+  <data name="MoveInUse.Text" xml:space="preserve"><value>✓ In use now</value></data>
+  <data name="MoveNoHijri" xml:space="preserve"><value>as calculated</value></data>
+  <data name="MoveNoMinutes" xml:space="preserve"><value>none</value></data>
+  <data name="MoveKeepDefault" xml:space="preserve"><value>Use defaults for {0}</value></data>
+  <data name="MoveUse" xml:space="preserve"><value>Use previous settings from {0}</value></data>
+  <data name="EditButton.Content" xml:space="preserve"><value>Edit settings</value></data>
+  <data name="MoveReset" xml:space="preserve"><value>Reset to defaults for {0}</value></data>
   <data name="CityCard.Header" xml:space="preserve"><value>Search for a city</value></data>
   <data name="CityBox.PlaceholderText" xml:space="preserve"><value>City name, in any language</value></data>
   <data name="CoordinatesExpander.Header" xml:space="preserve"><value>Enter exact coordinates</value></data>

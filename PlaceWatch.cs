@@ -25,6 +25,9 @@ internal static class PlaceWatch
 
     public static bool IsFar(Place a, Place b) => Distance(a, b) > FarMeters;
 
+    /// <summary>Whether the same mosque times can be expected.</summary>
+    public static bool IsSameArea(Place a, Place b) => a.CountryCode == b.CountryCode && !IsFar(a, b);
+
     private static double Distance(Place a, Place b)
     {
         static double Radians(double degrees) => degrees * Math.PI / 180;
