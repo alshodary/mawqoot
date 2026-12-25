@@ -13,7 +13,7 @@
   <Identity
     Name="E73E7FF8-F14E-40FC-ABDD-B7377D66A21B"
     Publisher="CN=AppPublisher"
-    Version="1.1.0.0" />
+    Version="1.2.0.0" />
 
   <mp:PhoneIdentity PhoneProductId="E73E7FF8-F14E-40FC-ABDD-B7377D66A21B" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 

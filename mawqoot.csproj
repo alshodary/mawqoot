@@ -5,7 +5,7 @@
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.22000.0</TargetPlatformMinVersion>
     <RootNamespace>mawqoot</RootNamespace>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <Company>The Ithqan Foundry</Company>
     <Product>Mawqoot</Product>
     <AssemblyTitle>Mawqoot</AssemblyTitle>
